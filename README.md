@@ -4,150 +4,152 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![GitHub Stars](https://img.shields.io/github/stars/HenryYannis/lighthouse-performance-skills?style=flat-square&label=%E2%AD%90%20Stars)](https://github.com/HenryYannis/lighthouse-performance-skills)
 
-> **A reusable performance optimization and web diagnostics Skill package for AI coding agents (like Antigravity, Cursor, and Claude Code). Let AI agents audit your page and boost your Lighthouse score to 95+ automatically!**
+> **面向 AI 编码助手（如 Antigravity、Cursor、Claude Code）的网页性能诊断与极致优化 Skill 插件包。让 AI 代理全自动分析你的网页，并将 Lighthouse 跑分飙升至 95+！**
 
-English | [中文说明文档](./README_ZH.md)
+简体中文 | [繁體中文](./README.zh-Hant.md) | [English](./README.en.md)
 
 ---
 
-## 📸 Showcase (Before vs. After)
+## 📸 优化效果展示 (Before vs. After)
 
-| Before (CLS: 0.79, Score: 75 🟡) | After (CLS: 0.054, Score: 98 🟢) |
+| 优化前 (CLS: 0.79, 跑分: 75 🟡) | 优化后 (CLS: 0.054, 跑分: 98 🟢) |
 | :---: | :---: |
 | ![Baseline](./docs/assets/baseline.webp) | ![Optimized](./docs/assets/optimized.webp) |
 
 ---
 
-## 💡 Why This Project?
+## 💡 为什么需要这个项目？
 
-With the rise of AI coding assistants like Cursor and Claude Code, we are delegating massive refactoring and coding chores to AI agents. However, **web performance optimization** is a highly complex engineering task. Directing an AI to optimize a website without structure often leads to:
-- 🔴 Blindly compressing images, losing UI quality and premium aesthetics.
-- 🔴 Missing critical rendering path styles, causing extended blank screen times.
-- 🔴 Inadvertently introducing layout shifts (CLS) due to lacking Core Web Vitals knowledge.
+随着 Cursor 和 Claude Code 等 AI 编码工具的普及，我们开始把重构、编码任务交给 AI。但是，**网页性能优化（Web Performance Optimization）** 是一个高度复杂的系统工程，直接让 AI 优化，它常常会：
+- 🔴 盲目压缩图片导致 UI 模糊、质感全无。
+- 🔴 漏掉关键渲染路径（Critical Path）导致白屏时间延长。
+- 🔴 因不了解 Core Web Vitals（如 LCP, INP, CLS）而改出大量布局抖动。
 
-**`lighthouse-performance-skills`** bridges this gap. By defining a structured **`SKILL.md` instruction set** and providing **Node.js helper scripts**, it establishes a standard, closed-loop performance auditing and optimization workflow for your AI agent.
-
----
-
-## ✨ Features
-
-- 📊 **Headless Auditing**: Integrated `Lighthouse` engine that launches headless Chrome to audit local or remote pages, generating standard markdown reports highlighting LCP, CLS, and TBT.
-- 🖼️ **Asset Optimization**: Uses the `sharp` library to generate WebP (and optionally AVIF) versions of your images. Originals and existing `.webp`/`.avif` files are never touched unless you ask for it (`--out` for a separate folder, `--in-place` with `.orig` backups, `--force` to overwrite existing WebP/AVIF). JPEGs are compressed lossily with mozjpeg; PNGs are lossless by default.
-- 🤖 **Agent-First Native Integration**: Built-in `SKILL.md` format tailored for AI context windows and custom rules.
-- 📈 **Closed-Loop Verification**: Directs agents to benchmark baselines, optimize step-by-step, and re-run audits to generate before-and-after comparison metrics.
+**`lighthouse-performance-skills`** 正是为解决这一痛点而生！它通过规范化的 **`SKILL.md` 指令集** 与 **配套 Node.js 脚本工具**，为您的 AI 编码代理提供了一套可执行的性能诊断与优化标准工作流，让 AI 真正懂得如何科学、安全、优雅地做前端性能优化。
 
 ---
 
-## 📂 Directory Structure
+## ✨ 核心特性
+
+- 📊 **一键无头审计**：集成 `Lighthouse` 引擎，自动启动 Headless Chrome 运行审计，生成包含关键指标（LCP, CLS, TBT）的 Markdown 简报。
+- 🖼️ **智能图像优化**：利用 `sharp` 库生成 WebP（可选 AVIF）格式。默认不动原图，也不动已存在的 `.webp`/`.avif`，只有明确要求时才处理（`--out` 输出到单独目录，`--in-place` 覆盖并保留 `.orig` 备份，`--force` 覆盖已有的 WebP/AVIF）。JPEG 用 mozjpeg 有损压缩，PNG 默认无损。
+- 🤖 **Agent 原生友好**：内置专为 AI 设计的 `SKILL.md` 指令，适配主流 AI 编辑器的自定义规则系统。
+- 📈 **闭环验证**：指导 AI 建立“审计基线 -> 实施优化 -> 二次审计对比”的闭环，确保优化效果通过数据说话。
+
+---
+
+## 📂 目录结构
 
 ```text
 lighthouse-performance-skills/
 ├── skills/
 │   └── lighthouse-performance-skills/
-│       └── SKILL.md          # Agent Skill instruction set (single source of truth)
+│       └── SKILL.md          # Agent Skill 指令文件（唯一来源）
 ├── rules/
-│   └── lighthouse-performance.mdc # Cursor rule, generated from SKILL.md
+│   └── lighthouse-performance.mdc # Cursor 规则，由 SKILL.md 自动生成
 ├── bin/
-│   └── cli.js                # `lighthouse-performance-skills audit|optimize` command
-├── package.json              # Project dependencies and run commands
-├── README.md                 # English documentation (This file)
-├── README_ZH.md              # Chinese documentation
+│   └── cli.js                # `lighthouse-performance-skills audit|optimize` 命令入口
+├── package.json              # 项目依赖与运行脚本
+├── README.md                 # 项目介绍 (简体中文)
+├── README.zh-Hant.md         # 项目介绍 (繁體中文)
+├── README.en.md              # 项目介绍 (English)
 └── scripts/
-    ├── run-lighthouse.js     # Script to launch headless Chrome and run audit
-    ├── optimize-images.js    # Script to optimize images & generate WebP/AVIF
-    └── sync-rules.js         # Regenerates the Cursor rule from SKILL.md
+    ├── run-lighthouse.js     # 用于审计本地/远程网页性能的脚本
+    ├── optimize-images.js    # 生成 WebP/AVIF、压缩图片的脚本
+    └── sync-rules.js         # 从 SKILL.md 重新生成 Cursor 规则
 ```
 
 ---
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-### 1. Clone & Install Dependencies
+### 1. 克隆与安装依赖
 
-Clone this folder or place it inside your active workspace, then install dependencies:
+首先克隆本项目或将此 Skill 文件夹放入您的项目中，并安装依赖：
 
 ```bash
 cd lighthouse-performance-skills
 npm install
 ```
 
-> **Note**: Requires **Node.js 22.19+** (required by Lighthouse 13), and **Google Chrome** or **Chromium** installed on your operating system for the audit script. Chrome's sandbox stays on; it is turned off only when running as root (e.g. Docker), in CI (`CI=true`), or with `LH_NO_SANDBOX=1`.
+> **注意**：需要 **Node.js 22.19+**（Lighthouse 13 的要求）；运行审计脚本还需要系统已安装 **Google Chrome** 或 **Chromium** 浏览器。Chrome 沙箱默认开启，只有以 root 运行（如 Docker）、在 CI 中（`CI=true`）或设置 `LH_NO_SANDBOX=1` 时才关闭。
 
-### 🛠️ Troubleshooting (Sharp Installation issues)
+### 🛠️ 常见问题（Sharp 库安装失败提示）
 
-If you see a warning like `npm warn allow-scripts sharp@...`, it comes from npm itself: newer npm versions (11.16+ / 12) block dependency install scripts unless they are approved. It has nothing to do with `ignore-scripts`.
+如果看到 `npm warn allow-scripts sharp@...` 这样的提示，这是 npm 自己的机制：较新的 npm（11.16+ / 12）默认拦截依赖包的安装脚本，需要先批准，和 `ignore-scripts` 设置无关。
 
-- After cloning this repo, approve sharp once inside the project folder, then install again:
+- 克隆本仓库后，在项目目录里批准一次 sharp，再重新安装：
   ```bash
   npm approve-scripts sharp
   npm install
   ```
-- When running through `npx` (there is no project `package.json` to record the approval), pass the flag instead. `--allow-remote=all` is needed on npm 12, which refuses packages fetched from a URL by default; older npm ignores it:
+- 通过 `npx` 运行时（没有项目 `package.json` 可以记录批准），改用参数。`--allow-remote=all` 是给 npm 12 的：它默认拒绝从网址下载的包，旧版 npm 会忽略这个参数：
   ```bash
   npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir ./public/images
   ```
 
-### 2. Try the Demo (Test it in 1 minute!)
+### 2. 试用 Demo (1分钟极速上手体验)
 
-You can instantly test the audit and optimization workflow on the included `/example` project:
+您可以直接使用项目中自带的 `/example` 演示页面来体验审计与优化工作流：
 
-1. Start a local server to host the demo page:
+1. 启动本地静态服务器托管 demo 网页：
    ```bash
    npx http-server ./example -p 8080
    ```
-2. In another terminal, run the performance audit script:
+2. 在另一个终端窗口运行性能审计脚本：
    ```bash
    npm run audit -- --url http://localhost:8080 --output reports/demo-report.json
    ```
-   *This will output `reports/demo-report.json`, `reports/demo-report.md`, and an interactive `reports/demo-report.html`.*
-3. Optimize the large demo image (creates `large-photo.webp` next to it; the original JPG is left untouched):
+   *这将在 `reports/` 目录下导出 `demo-report.json`、`demo-report.md` 简报以及可在浏览器中直接打开的交互式 `demo-report.html`。*
+3. 一键优化 Demo 中未压缩的大图（会在旁边生成 `large-photo.webp`，原 JPG 不动）：
    ```bash
    npm run optimize -- --dir ./example/images --quality 80
    ```
 
-### 3. Manual CLI Usage
+### 3. 独立运行脚本工具
 
-While these tools are optimized for AI automation, you can run them directly:
+虽然这些工具是设计给 AI 调用的，您也可以手动运行它们：
 
-#### 🏃‍♂️ Run Performance Audit
+#### 🏃‍♂️ 运行性能诊断
 ```bash
-# Audit a dev server or live URL
+# 对本地开发服务器或在线网站运行性能审计
 npm run audit -- --url http://localhost:3000 --output reports/baseline.json
 ```
-This prints a summary dashboard in the console and saves `baseline.json` (full report), `baseline.html` (interactive report) and `baseline.md` (markdown summary) inside the `reports/` directory.
+运行后会在控制台打印漂亮的跑分摘要，并在 `reports/` 目录下生成 `baseline.json`（详细数据）、`baseline.html`（交互式报告）和 `baseline.md`（Markdown 版简报）。
 
-| Option | Default | Description |
+| 参数 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `--url` | `https://example.com` | Page to audit |
-| `--output` | `reports/performance-report.json` | Report path; `.json`/`.html`/`.md` are written side by side (the extension is optional) |
-| `--runs` | `3` | Number of runs; the median run is reported, since a single run can swing by ±5 points |
-| `--preset` | `mobile` | `mobile` or `desktop` |
+| `--url` | `https://example.com` | 要审计的网页 |
+| `--output` | `reports/performance-report.json` | 报告路径，`.json`/`.html`/`.md` 会并排生成（扩展名可省略） |
+| `--runs` | `3` | 运行次数，取中位数那一次；单次跑分常有 ±5 分波动 |
+| `--preset` | `mobile` | `mobile` 或 `desktop` |
 
-#### 🖼️ Optimize Local Images
+#### 🖼️ 批量优化图片
 ```bash
-# Generate WebP alternatives next to the originals (originals untouched)
+# 在原图旁边生成 .webp（原图不动）
 npm run optimize -- --dir ./public/assets/images --quality 80
 
-# Also write compressed copies of the originals to a separate folder
+# 同时把压缩后的原格式图片写到单独目录
 npm run optimize -- --dir ./public/assets/images --out ./public/assets/images-optimized
 
-# Overwrite the originals (keeps a .orig backup, skips already-processed files next time)
+# 直接覆盖原图（先备份成 .orig，下次运行会跳过已处理的文件）
 npm run optimize -- --dir ./public/assets/images --in-place
 ```
 
-| Option | Description |
+| 参数 | 说明 |
 | :--- | :--- |
-| `--dir` | Image folder to scan (default `./images`); symbolic links inside it are skipped |
-| `--quality` | Quality for lossy output, an integer from 1 to 100, default `80` |
-| `--out <dir>` | Write compressed originals and WebP/AVIF to this folder, mirroring the structure; files that could not be made smaller (and existing `.webp`) are copied over unchanged |
-| `--in-place` | Overwrite the originals, after backing each one up as `<file>.orig` (a replaced image gets `<file>.orig.2`, `.orig.3`…; old backups are never overwritten) |
-| `--force` | Overwrite existing `.webp`/`.avif` files (kept by default), and with `--in-place` re-process files already listed in `.optimize-images-manifest.json` |
-| `--avif` | Also generate AVIF |
-| `--png-palette` | Quantize PNGs to 256 colors (lossy); PNGs are lossless by default |
-| `--webp-only` | Only generate modern formats, never compress the originals |
+| `--dir` | 要扫描的图片目录（默认 `./images`），其中的符号链接会跳过 |
+| `--quality` | 有损压缩质量，1 到 100 的整数，默认 `80` |
+| `--out <dir>` | 把压缩后的原格式和 WebP/AVIF 按原目录结构写到这个目录；压不小的原图和已有的 `.webp` 原样拷过去 |
+| `--in-place` | 覆盖原图，覆盖前把每个文件备份成 `<文件名>.orig`（中途换了新图会另存为 `.orig.2`、`.orig.3`……，旧备份绝不覆盖） |
+| `--force` | 覆盖已存在的 `.webp`/`.avif`（默认保留不动）；配合 `--in-place` 时重新处理 `.optimize-images-manifest.json` 里已记录的文件 |
+| `--avif` | 同时生成 AVIF |
+| `--png-palette` | 把 PNG 量化成 256 色（有损）；PNG 默认无损 |
+| `--webp-only` | 只生成现代格式，不压缩原图 |
 
-#### 📦 Run Without Cloning
-Both tools are also available as a command, so they can be run from any folder. The commands are pinned to a specific commit (`…/tar.gz/e3ecbbf…`), so `npx` always runs code you can review instead of whatever is newest on `main`. To upgrade, replace the hash with a newer commit from this repo (maintainers: a GitHub Actions workflow does this automatically whenever code is pushed to `main`; to do it by hand, run `git fetch && npm run pin`). (The commands download a tarball of that commit instead of using `github:`, because `npx` cannot fetch a `github:` spec pinned to a commit on npm 10.)
+#### 📦 不克隆也能用
+两个工具都可以作为命令在任何目录下运行：
+命令固定到了某一个提交（`…/tar.gz/e3ecbbf…`），`npx` 每次运行的都是可以审查的那份代码，而不是 `main` 上最新的代码。要升级，把这串哈希换成本仓库更新的提交即可（维护者：代码推送到 `main` 后，GitHub Actions 会自动更新所有地方；手动更新可运行 `git fetch && npm run pin`）。（命令下载的是该提交的压缩包，而不是用 `github:` 写法，因为 npm 10 的 `npx` 无法拉取固定到某个提交的 `github:` 地址。）
 ```bash
 npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c audit --url http://localhost:3000 --output reports/baseline.json
 npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir ./public/assets/images
@@ -155,42 +157,42 @@ npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/Henr
 
 ---
 
-## 🤖 AI Agent Integration
+## 🤖 如何导入到您的 AI 编码助手？
 
-### 1. In Antigravity / Gemini Code Agent
-Keep the skill directory in your workspace. When asking Antigravity to "optimize loading speeds" or "raise the Lighthouse score", the agent will read and execute the instructions in `skills/lighthouse-performance-skills/SKILL.md` automatically.
+### 1. 在 Antigravity 中使用
+将该目录放入您的项目根目录中。当您对 Antigravity 提出类似“优化我们网站的加载速度”或“提高 Lighthouse 分数”的要求时，Antigravity 会自动读取并执行 `skills/lighthouse-performance-skills/SKILL.md` 中定义的标准步骤。
 
-### 2. In Cursor (.cursorrules & .mdc)
-Copy `rules/lighthouse-performance.mdc` to `.cursor/rules/lighthouse-performance.mdc` in your project. The rule uses `alwaysApply: false`, so Cursor's agent loads it only when a task matches its description. Alternatively, reference the workflow in your `.cursorrules`:
+### 2. 在 Cursor 中使用 (.cursorrules & .mdc)
+将 `rules/lighthouse-performance.mdc` 复制到您项目的 `.cursor/rules/` 目录下即可。这条规则是 `alwaysApply: false`，Cursor 的 Agent 只会在任务和规则描述相关时才加载它。您也可以在 `.cursorrules` 文件中添加以下规则引用：
 ```markdown
-For any web performance optimization tasks, follow the workflow defined in:
-1. Run `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c audit --url <url> --output reports/baseline.json` to establish a baseline.
-2. Run `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir <image folder>` to optimize images.
-3. Perform source code optimizations (defer scripts, lazy load, fix CLS dimensions).
-4. Run audit again to verify improvements and render a before/after comparison table.
+对于任何网页性能优化任务，请严格执行以下工作流：
+1. 运行 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c audit --url <网址> --output reports/baseline.json` 建立跑分基线。
+2. 运行 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir <图片目录>` 优化媒体资源。
+3. 执行代码级优化（延迟加载、代码分割、优化 CLS）。
+4. 重新审计并输出前后跑分对比表格。
 ```
 
-### 3. In Claude Code
-Install the skill folder as a Claude Code skill, either for all projects or for one project:
+### 3. 在 Claude Code 中使用
+把 skill 文件夹安装成 Claude Code 的 skill，可以对所有项目生效，也可以只对单个项目生效：
 ```bash
-# All projects
+# 所有项目
 mkdir -p ~/.claude/skills && cp -r skills/lighthouse-performance-skills ~/.claude/skills/
-# Or only the current project
+# 或者只对当前项目
 mkdir -p .claude/skills && cp -r /path/to/lighthouse-performance-skills/skills/lighthouse-performance-skills .claude/skills/
 ```
-Claude Code picks the skill up automatically from the `description` in `SKILL.md` when you ask it to speed up a page or raise the Lighthouse score; there is no need to tell it to read the file each time. When only the skill folder is installed, the skill runs the helper scripts through `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c`.
+之后当您让 Claude Code 优化网页速度或提高 Lighthouse 分数时，它会根据 `SKILL.md` 里的 `description` 自动使用这个 skill，不需要每次手动让它阅读文件。只安装了 skill 文件夹时，skill 会通过 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c` 调用配套脚本。
 
-> **Editing the instructions**: `SKILL.md` is the single source. After changing it, run `node scripts/sync-rules.js` to regenerate the Cursor rule.
-
----
-
-## 🛡️ License
-
-Distributed under the [MIT License](LICENSE).
+> **修改指令**：`SKILL.md` 是唯一来源，改完后运行 `node scripts/sync-rules.js` 重新生成 Cursor 规则。
 
 ---
 
-## 🌟 Support the Project
+## 🛡️ 开源协议
 
-If this Skill saved you or your AI agent time, please give this repository a **Star** 🌟!
-Contributions are welcome! If you have optimized scripts or instruction tweaks, feel free to open a Pull Request.
+本项目采用 [MIT License](LICENSE) 开源协议。
+
+---
+
+## 🌟 欢迎 Star & 提交 PR！
+
+如果您觉得这个 Skill 帮您或您的 AI 助手节省了时间，欢迎点一个 **Star** 🌟！ 
+如果您有更好的优化脚本、指令建议，非常欢迎提交 Pull Request，让我们一起完善它！
