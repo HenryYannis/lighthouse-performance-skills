@@ -1,7 +1,7 @@
 name: Auto pin npx
 
 # 代码（bin、scripts、package.json、package-lock.json）推送到 main 后，
-# 自动把 README、README_ZH、SKILL.md 和 Cursor 规则里 npx 固定的提交更新为这次推送的提交。
+# 自动把 README.md、README.zh-Hant.md、README.en.md、SKILL.md 和 Cursor 规则里 npx 固定的提交更新为这次推送的提交。
 # 只改文档时不会触发。用 GITHUB_TOKEN 推送的提交不会再次触发工作流，不会循环。
 on:
   push:

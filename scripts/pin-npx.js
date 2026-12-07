@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 把 README、README_ZH、SKILL.md 里 npx 命令固定的提交哈希换成新的，再重新生成 Cursor 规则。
+// 把 README.md、README.zh-Hant.md、README.en.md、SKILL.md 里 npx 命令固定的提交哈希换成新的，再重新生成 Cursor 规则。
 // 用法：
 //   node scripts/pin-npx.js           固定到 origin/main 的最新提交（先 git fetch）
 //   node scripts/pin-npx.js <sha>     固定到指定提交（完整 40 位哈希）
@@ -12,7 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const files = ['README.md', 'README_ZH.md', 'skills/lighthouse-performance-skills/SKILL.md'];
+const files = ['README.md', 'README.zh-Hant.md', 'README.en.md', 'skills/lighthouse-performance-skills/SKILL.md'];
 const prefix = 'https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/';
 const urlRe = /https:\/\/codeload\.github\.com\/HenryYannis\/lighthouse-performance-skills\/tar\.gz\/([0-9a-f]{40})/g;
 // 说明文字里的短哈希，例如 `…/tar.gz/14cb046…`
