@@ -1,12 +1,12 @@
 # ⚡ lighthouse-performance-skills
 
+[简体中文](./README.md) | **繁體中文** | [English](./README.en.md)
+
+面向 AI 編碼助手（如 Antigravity、Cursor、Claude Code）的網頁效能診斷與極致最佳化 Skill 外掛包。讓 AI 代理全自動分析你的網頁，並將 Lighthouse 跑分飆升至 95+！
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![GitHub Stars](https://img.shields.io/github/stars/HenryYannis/lighthouse-performance-skills?style=flat-square&label=%E2%AD%90%20Stars)](https://github.com/HenryYannis/lighthouse-performance-skills)
-
-> **面向 AI 編碼助手（如 Antigravity、Cursor、Claude Code）的網頁效能診斷與極致最佳化 Skill 外掛包。讓 AI 代理全自動分析你的網頁，並將 Lighthouse 跑分飆升至 95+！**
-
-[简体中文](./README.md) | 繁體中文 | [English](./README.en.md)
 
 ---
 
