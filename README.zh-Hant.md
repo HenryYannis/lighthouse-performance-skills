@@ -85,7 +85,7 @@ npm install
   ```
 - 透過 `npx` 執行時（沒有專案 `package.json` 可以記錄核准），改用參數。`--allow-remote=all` 是給 npm 12 的：它預設拒絕從網址下載的套件，舊版 npm 會忽略這個參數：
   ```bash
-  npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir ./public/images
+  npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/b3c1014116321209b84401973f01ce0dfed8c047 optimize --dir ./public/images
   ```
 
 ### 2. 試用 Demo (1分鐘極速上手體驗)
@@ -149,10 +149,10 @@ npm run optimize -- --dir ./public/assets/images --in-place
 
 #### 📦 不複製也能用
 兩個工具都可以作為命令在任何目錄下執行：
-命令固定到了某一個提交（`…/tar.gz/e3ecbbf…`），`npx` 每次執行的都是可以審查的那份程式碼，而不是 `main` 上最新的程式碼。要升級，把這串雜湊換成本倉庫更新的提交即可（維護者：程式碼推送到 `main` 後，GitHub Actions 會自動更新所有地方；手動更新可執行 `git fetch && npm run pin`）。（命令下載的是該提交的壓縮包，而不是用 `github:` 寫法，因為 npm 10 的 `npx` 無法拉取固定到某個提交的 `github:` 位址。）
+命令固定到了某一個提交（`…/tar.gz/b3c1014…`），`npx` 每次執行的都是可以審查的那份程式碼，而不是 `main` 上最新的程式碼。要升級，把這串雜湊換成本倉庫更新的提交即可（維護者：程式碼推送到 `main` 後，GitHub Actions 會自動更新所有地方；手動更新可執行 `git fetch && npm run pin`）。（命令下載的是該提交的壓縮包，而不是用 `github:` 寫法，因為 npm 10 的 `npx` 無法拉取固定到某個提交的 `github:` 位址。）
 ```bash
-npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c audit --url http://localhost:3000 --output reports/baseline.json
-npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir ./public/assets/images
+npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/b3c1014116321209b84401973f01ce0dfed8c047 audit --url http://localhost:3000 --output reports/baseline.json
+npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/b3c1014116321209b84401973f01ce0dfed8c047 optimize --dir ./public/assets/images
 ```
 
 ---
@@ -166,8 +166,8 @@ npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/Henr
 將 `rules/lighthouse-performance.mdc` 複製到您專案的 `.cursor/rules/` 目錄下即可。這條規則是 `alwaysApply: false`，Cursor 的 Agent 只會在任務和規則描述相關時才載入它。您也可以在 `.cursorrules` 檔案中加入以下規則引用：
 ```markdown
 對於任何網頁效能最佳化任務，請嚴格執行以下工作流：
-1. 執行 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c audit --url <網址> --output reports/baseline.json` 建立跑分基線。
-2. 執行 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c optimize --dir <圖片目錄>` 最佳化媒體資源。
+1. 執行 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/b3c1014116321209b84401973f01ce0dfed8c047 audit --url <網址> --output reports/baseline.json` 建立跑分基線。
+2. 執行 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/b3c1014116321209b84401973f01ce0dfed8c047 optimize --dir <圖片目錄>` 最佳化媒體資源。
 3. 執行程式碼級最佳化（延遲載入、程式碼分割、最佳化 CLS）。
 4. 重新稽核並輸出前後跑分對比表格。
 ```
@@ -180,7 +180,7 @@ mkdir -p ~/.claude/skills && cp -r skills/lighthouse-performance-skills ~/.claud
 # 或者只對目前專案
 mkdir -p .claude/skills && cp -r /path/to/lighthouse-performance-skills/skills/lighthouse-performance-skills .claude/skills/
 ```
-之後當您讓 Claude Code 最佳化網頁速度或提高 Lighthouse 分數時，它會根據 `SKILL.md` 裡的 `description` 自動使用這個 skill，不需要每次手動讓它閱讀檔案。只安裝了 skill 資料夾時，skill 會透過 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/e3ecbbf4626b982ee88f0a99db8c0f3ca102730c` 呼叫配套腳本。
+之後當您讓 Claude Code 最佳化網頁速度或提高 Lighthouse 分數時，它會根據 `SKILL.md` 裡的 `description` 自動使用這個 skill，不需要每次手動讓它閱讀檔案。只安裝了 skill 資料夾時，skill 會透過 `npx -y --allow-remote=all --allow-scripts=sharp https://codeload.github.com/HenryYannis/lighthouse-performance-skills/tar.gz/b3c1014116321209b84401973f01ce0dfed8c047` 呼叫配套腳本。
 
 > **修改指令**：`SKILL.md` 是唯一來源，改完後執行 `node scripts/sync-rules.js` 重新產生 Cursor 規則。
 
